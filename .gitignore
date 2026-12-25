@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.expo/
+.idea/
+.dev.vars
+.env
+.env.*
+worker-configuration.d.ts
+.claude/settings.local.json
