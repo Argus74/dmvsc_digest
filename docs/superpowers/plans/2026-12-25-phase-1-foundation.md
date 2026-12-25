@@ -73,7 +73,7 @@ Left for later phases, so nothing is created before it is used: `apps/app` (Phas
 - Consumes: nothing.
 - Produces: `serveMedia(bucket: R2Bucket, key: string): Promise<Response>`; routes `GET /api/health` and `GET /media/<key>`; global `Env` type with `MEDIA: R2Bucket` and a string for every name in `.dev.vars.example`; root scripts `lint`, `format`, `typecheck`, `test`.
 
-- [ ] **Step 1: Start the repository with the existing documents**
+- [x] **Step 1: Start the repository with the existing documents**
 
 `.gitignore`:
 
@@ -103,7 +103,7 @@ git commit -m "docs: add design spec and phase 1 plan"
 git switch -c phase-1-foundation
 ```
 
-- [ ] **Step 2: Add the workspace files**
+- [x] **Step 2: Add the workspace files**
 
 `package.json`:
 
@@ -232,7 +232,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 3: Install dependencies**
+- [x] **Step 3: Install dependencies**
 
 If `package.json` already lists the versions above, `npm install` is enough. npm blocks install scripts by default, so the two packages that need them are approved by name.
 
@@ -244,7 +244,7 @@ npm rebuild esbuild workerd
 
 Expected: `found 0 vulnerabilities`, then `rebuilt dependencies successfully`.
 
-- [ ] **Step 4: Write the failing test**
+- [x] **Step 4: Write the failing test**
 
 `apps/api/test/index.test.ts`:
 
@@ -280,12 +280,12 @@ describe("worker", () => {
 });
 ```
 
-- [ ] **Step 5: Run it to see it fail**
+- [x] **Step 5: Run it to see it fail**
 
 Run: `npm test`
 Expected: FAIL, because `src/index.ts` does not exist.
 
-- [ ] **Step 6: Write the Worker**
+- [x] **Step 6: Write the Worker**
 
 `apps/api/src/routes/media.ts`:
 
@@ -324,12 +324,12 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-- [ ] **Step 7: Run every check**
+- [x] **Step 7: Run every check**
 
 Run at the same time: `npm run lint`, `npm run typecheck`, `npm test`
 Expected: no lint or type errors; 3 tests pass.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add .
